@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>ARJO Budget</title><link rel="icon" href="../assets/icon-64.png"><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="topbar"><button id="menuBtn" class="icon-btn" aria-label="Open menu" aria-expanded="false" title="Menu">☰</button>
+<img class="brand-icon" src="../assets/icon-64.png" alt="">
+<div class="brand-text"><h1>ARJO Budget</h1><p>Offline monthly budget — income, spending, category limits, no account</p></div></header>
+<div id="backdrop" class="backdrop" hidden></div>
+<aside id="drawer" class="drawer" aria-label="Menu">
+<div class="drawer-head"><img class="brand-icon" src="../assets/icon-64.png" alt=""><strong>ARJO Budget</strong>
+<button id="drawerClose" class="icon-btn" aria-label="Close menu">✕</button></div>
+<nav class="drawer-nav"><button data-view="main" class="nav-item is-active">Budget</button><button data-view="guide" class="nav-item">Guide</button></nav>
+<div class="arj-menu-foot"><nav class="arj-links" aria-label="A.R.J links"><a href="https://github.com/ARJ-CODEX" target="_blank" rel="noopener noreferrer" aria-label="A.R.J on GitHub" title="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a><a href="https://arj-apps.pages.dev" target="_blank" rel="noopener noreferrer" aria-label="A.R.J apps" title="A.R.J apps"><img src="../assets/arj-home.webp" alt=""></a><a href="https://arj-donate.pages.dev" target="_blank" rel="noopener noreferrer" aria-label="Support A.R.J" title="Support A.R.J"><img src="../assets/arj-donate.webp" alt=""></a></nav><p class="arj-copy">© A.R.J</p></div></aside>
+<main id="main">
+
+<section id="view-main" class="view is-active" aria-label="Budget">
+<div class="toolbar"><button id="prevMonth" class="btn btn-ghost" aria-label="Previous month">‹</button>
+<strong id="monthLabel" class="grow"></strong>
+<button id="nextMonth" class="btn btn-ghost" aria-label="Next month">›</button>
+<button id="exportCsv" class="btn btn-ghost">Export CSV</button>
+<button id="exportJson" class="btn btn-ghost">Export JSON</button>
+<button id="importJson" class="btn btn-ghost">Import JSON…</button>
+<span id="status" class="muted" role="status"></span></div>
+<div class="stat-grid">
+<div class="stat"><span>Income</span><b id="statIncome">–</b></div>
+<div class="stat"><span>Spending</span><b id="statSpend">–</b></div>
+<div class="stat"><span>Left</span><b id="statLeft">–</b></div>
+<div class="stat"><span>Savings rate</span><b id="statRate">–</b></div></div>
+<div class="panel"><h3>Add transaction</h3>
+<div class="form-row">
+<label>Type<select id="txType"><option value="expense">Expense</option><option value="income">Income</option></select></label>
+<label>Date<input id="txDate" type="date"></label>
+<label>Amount<input id="txAmount" type="number" min="0" step="0.01" placeholder="0.00"></label>
+<label>Category<input id="txCategory" maxlength="40" list="catList" placeholder="Groceries"><datalist id="catList"></datalist></label>
+<label>Note<input id="txNote" maxlength="120" placeholder="Optional note"></label></div>
+<div class="toolbar"><button id="addTx" class="btn btn-gold">Add transaction</button>
+<label class="grow">Search<input id="search" maxlength="80" placeholder="Filter this month…"></label>
+<label>Currency label<input id="currency" maxlength="8"></label></div></div>
+<div class="panel"><h3>Category budgets (monthly)</h3><div id="budgetRows" class="card-list"></div>
+<p class="muted small">Set a limit per spending category. Bars turn red over the limit. Leave 0 for no limit.</p></div>
+<div class="panel"><h3>Transactions</h3><div id="txList" class="card-list"></div></div>
+</section>
+
+<section id="view-guide" class="view guide" aria-label="Guide"><h2>Guide</h2><p>Add income and expenses with a date, amount, and category. Use the arrows to move between months; totals, the amount left, and the savings rate update instantly. Amounts are stored as exact cents, so totals never drift.</p><p>Set a monthly limit for each spending category in <strong>Category budgets</strong> — the bar shows how much of the limit is used and warns when you pass it. Search filters the visible month only; it never deletes anything.</p><p>Everything autosaves on this device. <strong>Export CSV</strong> writes the visible month for a spreadsheet, <strong>Export JSON</strong> backs up everything, and <strong>Import JSON</strong> validates the file and asks before replacing your data.</p></section>
+</main>
+<footer class="arj-footer"><nav class="arj-links" aria-label="A.R.J links"><a href="https://github.com/ARJ-CODEX" target="_blank" rel="noopener noreferrer" aria-label="A.R.J on GitHub" title="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a><a href="https://arj-apps.pages.dev" target="_blank" rel="noopener noreferrer" aria-label="A.R.J apps" title="A.R.J apps"><img src="../assets/arj-home.webp" alt=""></a><a href="https://arj-donate.pages.dev" target="_blank" rel="noopener noreferrer" aria-label="Support A.R.J" title="Support A.R.J"><img src="../assets/arj-donate.webp" alt=""></a></nav><p class="arj-copy">© A.R.J</p></footer>
+<script src="core.js"></script><script src="renderer.js"></script>
+</body></html>
